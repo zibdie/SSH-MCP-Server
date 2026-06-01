@@ -333,9 +333,9 @@ class SSHMCPServer {
       throw new Error(`Connection '${connectionId}' already exists. Disconnect first or use a different ID.`);
     }
 
-    return new Promise((resolve, reject) => {
+    return new Promise((res, reject) => {
       const conn = new Client();
-      
+
       const config = {
         host,
         port,
@@ -367,7 +367,7 @@ class SSHMCPServer {
 
       conn.on('ready', () => {
         this.connections.set(connectionId, conn);
-        resolve({
+        res({
           content: [
             {
               type: 'text',
